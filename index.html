@@ -1,89 +1,107 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A high-school physical science simulation about radiation, exposure, shielding, contamination, and biological effects.">
-  <title>Radiation Response | Science Simulation</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An interactive high-school physical science game about atomic structure, isotopes, radioactive decay, and radiation.">
+<title>ATOM / ALERT — Nuclear Science Simulation</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand"><span class="brand-mark">☢</span><span>FIELD SCIENCE <b>/ RADIATION RESPONSE</b></span></div>
-    <div class="top-meta"><span class="pill">PHYSICAL SCIENCE</span><span id="mission-counter">MISSION 1 OF 5</span></div>
-  </header>
+<header class="top">
+  <div class="logo"><span class="atom">◎</span><span>ATOM <b>/ ALERT</b></span></div>
+  <div class="topright"><span>PHYSICAL SCIENCE · UNIT 5</span><span class="live"><i></i> SIMULATION ACTIVE</span></div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">NUCLEAR SCIENCE FIELD LAB</p>
+      <h1>Understand the atom.<br><em>Investigate the decay.</em></h1>
+      <p class="lead">You are a trainee nuclear science investigator. Work through interactive lab challenges to identify atoms and isotopes, investigate unstable nuclei, balance decay equations, and compare the penetrating power of radiation.</p>
+      <div class="chips"><span>INDIVIDUAL PLAY</span><span>12 LAB CHALLENGES + DECAY LAB</span><span>INSTANT FEEDBACK</span></div>
+    </div>
+    <div class="hero-art"><div class="ring r1"></div><div class="ring r2"></div><div class="nucleus"><b>+</b><b>0</b><b>+</b><b>0</b></div><div class="orbit-dot"></div><span class="art-note">NUCLEAR LAB<br><strong>ONLINE</strong></span></div>
+  </section>
 
-  <main class="shell">
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">INTERACTIVE LEARNING SIMULATION</p>
-        <h1>Make the call.<br><em>Understand the science.</em></h1>
-        <p class="intro">You are a trainee on a radiation safety response team. Investigate five situations, make evidence-based choices, and learn how radiation interacts with matter and living tissue.</p>
-        <div class="hero-tags"><span>5 missions</span><span>Decision-based</span><span>Individual play</span></div>
-      </div>
-      <div class="hero-art" aria-label="Radiation warning symbol and laboratory illustration">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="rad-symbol">☢</div><div class="scan-line"></div>
-        <span class="art-label">SAFETY SYSTEM<br><b>ONLINE</b></span>
-      </div>
-    </section>
+  <section class="stats">
+    <div><small>LAB SCORE</small><strong id="score">0</strong><span>PTS</span></div>
+    <div><small>CHALLENGES</small><strong id="completed">0/7</strong><span>COMPLETE</span></div>
+    <div><small>RANK</small><strong id="rank">—</strong><span id="rank-note">Awaiting results</span></div>
+    <div class="progress"><div class="progress-label"><small>UNIT PROGRESS</small><b id="progressText">0%</b></div><div class="track"><div id="progress"></div></div></div>
+  </section>
 
-    <section class="dashboard">
-      <div class="metric"><span class="metric-label">TOTAL SCORE</span><strong id="score">0</strong><small>points</small></div>
-      <div class="metric"><span class="metric-label">DOSE CALCULATION</span><strong id="dose">—</strong><small>Not modeled in this activity</small></div>
-      <div class="metric"><span class="metric-label">SAFETY RATING</span><strong id="rating">—</strong><small id="rating-caption">Awaiting first mission</small></div>
-      <div class="progress-wrap"><div class="progress-head"><span>MISSION PROGRESS</span><b id="progress-label">0 / 5</b></div><div class="progress-track"><div id="progress-fill"></div></div></div>
-    </section>
+  <section class="panel" id="welcome">
+    <p class="eyebrow">MISSION BRIEFING</p><h2>Your assignment</h2>
+    <p>Complete twelve challenges and the interactive decay research lab. Each one introduces a scientific idea, asks you to make a decision, and explains the science behind the answer. Your goal is not just to score points—it is to explain what is happening inside the atom.</p>
+    <div class="briefs">
+      <article><b>01 / ATOMIC STRUCTURE</b><p>Identify protons, neutrons, electrons, atomic number, and mass number.</p></article>
+      <article><b>02 / ISOTOPES</b><p>Compare atoms of the same element with different numbers of neutrons.</p></article>
+      <article><b>03 / RADIOISOTOPES</b><p>Investigate unstable nuclei and neutron-to-proton ratios.</p></article>
+      <article><b>04–05 / NUCLEAR DECAY</b><p>Recognize alpha and beta decay and complete nuclear equations.</p></article>
+      <article><b>06–07 / RADIATION</b><p>Compare penetrating power and apply radiation-safety concepts.</p></article>
+      <article><b>08–11 / HALF-LIFE</b><p>Define half-life and solve three radioactive-decay calculations.</p></article>
+      <article><b>12 / DECAY PATTERNS</b><p>Interpret how much parent isotope remains after multiple half-lives.</p></article>
+      <article><b>EXTENDED RESEARCH LAB</b><p>Compare four modeled isotopes, collect time-series data, graph decay curves, and explain biological risk.</p></article>
+    </div>
+    <div class="callout"><b>Classroom model:</b> This is a simplified learning simulation, not a real radiation detector or emergency-response tool. Do not use it to make real-world safety decisions.</div>
+    <button class="primary" id="start">ENTER THE LAB <span>→</span></button>
+  </section>
 
-    <section id="intro-panel" class="panel intro-panel">
-      <div class="panel-kicker">BEFORE YOU BEGIN</div>
-      <h2>Your objective</h2>
-      <p>Reduce unnecessary exposure, recognize the difference between exposure and contamination, and explain why different kinds of radiation require different precautions.</p>
-      <div class="brief-grid">
-        <article><span class="brief-icon">◷</span><h3>Time</h3><p>Spend less time near a radiation source when exposure is occurring.</p></article>
-        <article><span class="brief-icon">↔</span><h3>Distance</h3><p>Increasing distance generally reduces exposure from a point source.</p></article>
-        <article><span class="brief-icon">▤</span><h3>Shielding</h3><p>Choose a barrier appropriate for the radiation type.</p></article>
-      </div>
-      <div class="notice"><b>Important:</b> This is a simplified classroom model, not emergency-response training. Real radiation protection requires trained professionals, instruments, and established procedures. Do not approach or handle an unknown source.</div>
-      <button class="primary" id="start-btn">START SIMULATION <span>→</span></button>
-    </section>
+  <section class="panel hidden" id="challenge" aria-live="polite">
+    <div class="challenge-head"><div><p class="eyebrow" id="phase">LAB 01 / ATOMIC STRUCTURE</p><h2 id="title"></h2></div><div class="number" id="number">01</div></div>
+    <p class="scenario" id="scenario"></p>
+    <div class="visual" id="visual"><div class="visual-orbit"></div><div class="visual-core" id="visualCore">⚛</div><div class="visual-label" id="visualLabel">ATOMIC ANALYSIS</div></div>
+    <p class="q-label">YOUR TASK</p><h3 id="question"></h3>
+    <div class="answers" id="answers"></div>
+    <div class="feedback hidden" id="feedback"></div>
+    <div class="actions"><span id="hint">Select the best answer.</span><button class="primary" id="submit" disabled>CHECK ANSWER →</button></div>
+  </section>
 
-    <section id="game-panel" class="panel game-panel hidden" aria-live="polite">
-      <div class="mission-heading">
-        <div><p class="panel-kicker" id="mission-type">MISSION 01 · RADIATION BASICS</p><h2 id="mission-title">Identify the radiation</h2></div>
-        <div class="mission-badge" id="mission-badge">01</div>
-      </div>
-      <p class="scenario" id="scenario"></p>
-      <div class="mission-visual" id="mission-visual"><div class="visual-grid"></div><div class="visual-icon" id="visual-icon">☢</div><div class="visual-caption" id="visual-caption">LABORATORY SCENARIO</div></div>
-      <div class="question-block">
-        <p class="question-label">YOUR DECISION</p>
-        <h3 id="question"></h3>
-        <div id="choices" class="choices"></div>
-      </div>
-      <div class="feedback hidden" id="feedback" role="status"></div>
-      <div class="mission-actions"><span id="selection-hint">Choose the best response to continue.</span><button class="primary" id="submit-btn" disabled>SUBMIT DECISION →</button></div>
-    </section>
+  <section class="panel hidden" id="debrief">
+    <p class="eyebrow">LAB DEBRIEF</p>
+    <div class="debrief-head"><div><h2 id="debriefTitle"></h2><p id="debriefSub"></p></div><div class="points" id="points">+100</div></div>
+    <div class="explain" id="explanation"></div>
+    <div class="remember"><small>KEY SCIENCE</small><p id="remember"></p></div>
+    <button class="primary" id="continue">NEXT CHALLENGE →</button>
+  </section>
 
-    <section id="result-panel" class="panel hidden">
-      <div class="panel-kicker">MISSION DEBRIEF</div>
-      <div class="result-head"><div><h2 id="result-title">Mission complete</h2><p id="result-subtitle"></p></div><div class="result-score" id="result-score">+0</div></div>
-      <div class="debrief" id="debrief"></div>
-      <div class="concept-card"><span class="question-label">SCIENCE TO REMEMBER</span><p id="concept"></p></div>
-      <button class="primary" id="next-btn">CONTINUE TO NEXT MISSION →</button>
-    </section>
 
-    <section id="final-panel" class="panel hidden">
-      <div class="final-icon">✓</div><p class="panel-kicker">SIMULATION COMPLETE</p>
-      <h2>Response team debrief</h2>
-      <p class="final-intro">You have completed all five missions. Review your results and the key science concepts below.</p>
-      <div class="final-stats"><div><strong id="final-score">0</strong><span>POINTS</span></div><div><strong id="final-dose">—</strong><span>DOSE NOT MODELED</span></div><div><strong id="final-rating">—</strong><span>SAFETY RATING</span></div></div>
-      <div class="review-list" id="review-list"></div>
-      <div class="reflection"><h3>Exit reflection</h3><p>In 2–3 sentences, explain how radiation type, exposure time, distance, and shielding affect risk. Include one difference between exposure and contamination.</p><textarea id="reflection" rows="4" placeholder="Write your response here..."></textarea><button class="secondary" id="copy-reflection">COPY REFLECTION</button><span id="copy-status" class="copy-status"></span></div>
-      <button class="primary" id="restart-btn">PLAY AGAIN ↻</button>
-    </section>
+  <section class="panel hidden" id="decayLab">
+    <p class="eyebrow">EXTENDED INVESTIGATION / RADIOACTIVE DECAY RATE</p>
+    <h2>Four-isotope research lab</h2>
+    <p class="scenario">You are given four <b>hypothetical</b> radioactive samples. Each begins with 100 radioactive atoms. Advance through the timeline and compare how quickly each sample decays. The model uses different half-lives so you can see how decay curves differ.</p>
+    <div class="lab-controls">
+      <label for="timeSelect">TIME PASSED</label>
+      <select id="timeSelect">
+        <option value="0">0 years</option><option value="1000">1,000 years</option><option value="2000">2,000 years</option><option value="3000">3,000 years</option><option value="4000">4,000 years</option><option value="5000">5,000 years</option><option value="6000">6,000 years</option><option value="7000">7,000 years</option><option value="8000">8,000 years</option><option value="9000">9,000 years</option><option value="10000">10,000 years</option><option value="11000">11,000 years</option><option value="12000">12,000 years</option><option value="13000">13,000 years</option><option value="14000">14,000 years</option><option value="15000">15,000 years</option><option value="16000">16,000 years</option>
+      </select>
+      <button class="secondary" id="nextTime">ADVANCE 1,000 YEARS →</button>
+    </div>
+    <div class="lab-readout" id="labReadout"></div>
+    <div class="graph-wrap"><div class="graph-title">RADIOACTIVE ATOMS REMAINING OVER TIME</div><div id="decayGraph" role="img" aria-label="Line graph showing radioactive atoms remaining over time for four hypothetical isotopes"></div></div>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>Time (years)</th><th>Element A</th><th>Element B</th><th>Element C</th><th>Element D</th></tr></thead><tbody id="decayTable"></tbody></table></div>
+    <div class="callout"><b>Model data:</b> These four samples are invented for practice and are not the McGraw Hill virtual lab's Element A–D results. Their modeled half-lives are A = 2,000 years, B = 4,000 years, C = 8,000 years, and D = 16,000 years. Your class should use the McGraw Hill lab data for its actual assignment.</div>
+    <div class="research-questions">
+      <h3>Research conclusions</h3>
+      <p>1. After two half-lives, what fraction of the original radioactive atoms remain, and what fraction have become daughter products?</p>
+      <textarea id="daughterAnswer" rows="2" placeholder="Explain what happens after two half-lives..."></textarea>
+      <p>2. Estimate the half-life of each model sample.</p>
+      <div class="half-life-grid"><label>Element A <input id="halfA" placeholder="years"></label><label>Element B <input id="halfB" placeholder="years"></label><label>Element C <input id="halfC" placeholder="years"></label><label>Element D <input id="halfD" placeholder="years"></label></div>
+      <p>3. Which sample would be most harmful to living organisms? What additional information would you need before deciding?</p>
+      <textarea id="harmAnswer" rows="3" placeholder="Consider radiation type, activity, dose, and exposure..."></textarea>
+    </div>
+    <button class="primary" id="finishLab">COMPLETE RESEARCH LAB →</button>
+  </section>
 
-    <footer><span>RADIATION RESPONSE · CLASSROOM SIMULATION</span><span>Learn the science. Make safer decisions.</span></footer>
-  </main>
-  <script src="game.js"></script>
-</body>
-</html>
+  <section class="panel hidden" id="finish">
+    <div class="complete">✓</div><p class="eyebrow">ALL LABS COMPLETE</p><h2>Investigator debrief</h2>
+    <p class="lead small">Review your performance and complete the final written reflection.</p>
+    <div class="final-stats"><div><strong id="finalScore">0</strong><small>POINTS</small></div><div><strong id="finalRank">—</strong><small>RANK</small></div><div><strong id="finalCorrect">0/7</strong><small>FIRST-TRY CORRECT</small></div></div>
+    <div id="review" class="review"></div>
+    <div class="reflection"><h3>Exit reflection</h3><p>Explain how an isotope differs from another isotope of the same element. Then describe one way a nucleus can change during radioactive decay and compare the penetrating power of alpha, beta, and gamma radiation.</p><textarea id="studentReflection" rows="5" placeholder="Write your explanation here..."></textarea><button class="secondary" id="copy">COPY REFLECTION</button><span id="copyStatus"></span></div>
+    <button class="primary" id="again">RESTART SIMULATION ↻</button>
+  </section>
+  <footer><span>ATOM / ALERT · UNIT 5 PHYSICAL SCIENCE</span><span>Classroom learning simulation · Not a safety instrument</span></footer>
+</main>
+<script src="game.js"></script>
+</body></html>
